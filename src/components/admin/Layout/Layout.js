@@ -1,32 +1,16 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
 import { FaBars } from 'react-icons/fa';
 import Sidebar from './Sidebar';
 import Header from './Header';
 
 const Layout = () => {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true); // Start open on desktop
   const sidebarRef = useRef(null);
 
-  // Toggle sidebar
   const toggleSidebar = () => {
     setSidebarOpen(!sidebarOpen);
   };
-
-  // Close sidebar when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (sidebarOpen && sidebarRef.current && !sidebarRef.current.contains(event.target)) {
-        if (event.target.closest('.floating-hamburger')) {
-          return;
-        }
-        setSidebarOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [sidebarOpen]);
 
   // Close sidebar on ESC key
   useEffect(() => {
@@ -48,20 +32,15 @@ const Layout = () => {
         setSidebarOpen={setSidebarOpen} 
       />
       
-      <div className={`main-content-wrapper ${sidebarOpen ? 'sidebar-open' : ''}`}>
-        <div className="main-content-inner">
-          <Header />
-          
-          <main className="main-content">
-            <div className="page-content">
-              <Outlet />
-            </div>
-          </main>
-        </div>
-      </div>
+      {/* Overlay for mobile */}
+      {sidebarOpen && (
+        <div 
+          className="sidebar-overlay"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
 
-      {/* Floating Hamburger Button */}
-      {!sidebarOpen && (
+            {!sidebarOpen && (
         <button 
           className="floating-hamburger"
           onClick={toggleSidebar}
@@ -70,6 +49,15 @@ const Layout = () => {
           <FaBars />
         </button>
       )}
+      
+      <div className={`main-content-wrapper ${sidebarOpen ? 'sidebar-open' : ''}`}>
+        <Header sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
+        <main className="main-content">
+          <div className="page-content">
+            <Outlet />
+          </div>
+        </main>
+      </div>
     </div>
   );
 };

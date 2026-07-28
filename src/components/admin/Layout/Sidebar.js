@@ -9,7 +9,8 @@ import {
   FaEnvelope,
   FaChartLine,
   FaShieldAlt,
-  FaBell
+  FaBell,
+  FaBars  // Changed from FaTimes to FaBars
 } from 'react-icons/fa';
 import { useAuth } from '../../../context/AuthContext';
 
@@ -30,12 +31,19 @@ const Sidebar = forwardRef(({ sidebarOpen, setSidebarOpen }, ref) => {
       ref={ref}
       className={`sidebar ${sidebarOpen ? 'open' : ''}`}
     >
-      {/* Sidebar Header */}
+      {/* Sidebar Header with Hamburger Icon replacing Admin badge */}
       <div className="sidebar-header">
         <div className="sidebar-brand">
           <FaCar className="brand-icon" />
-          <span className="brand-text">AutoShow</span>
-          <span className="brand-badge">Admin</span>
+          <span className="brand-text">CarHUB</span>
+          {/* Hamburger button toggles sidebar */}
+          <button 
+            className="sidebar-toggle-btn"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+          >
+            <FaBars />
+          </button>
         </div>
       </div>
 
@@ -45,11 +53,6 @@ const Sidebar = forwardRef(({ sidebarOpen, setSidebarOpen }, ref) => {
             key={item.path}
             to={item.path}
             className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-            onClick={() => {
-              if (window.innerWidth <= 768) {
-                setSidebarOpen(false);
-              }
-            }}
           >
             <span className="nav-icon">{item.icon}</span>
             <span className="nav-label">{item.label}</span>

@@ -443,7 +443,7 @@ body {
 .page-content {
   padding: 50px 50px;
   background: #0a0a0a;
-  min-height: calc(100vh - 80px);
+  min-height: calc(100vh - 100px);
 }
 
 .page-title {
@@ -1075,7 +1075,7 @@ body {
   }
   
   .page-content {
-    padding: 16px;
+    padding: 8px;
   }
   
   .page-title {
@@ -6410,7 +6410,7 @@ input[type="file"]::-webkit-file-upload-button:hover {
 
 .layout-container {
   position: relative;
-  min-height: 100vh;
+  min-height: auto;
   overflow: hidden;
   background: #0a0a0a;
 }
@@ -6418,7 +6418,7 @@ input[type="file"]::-webkit-file-upload-button:hover {
 /* Main Content Wrapper - With Zoom Effect */
 .main-content-wrapper {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  transform-origin: center center;
+  transform-origin: center;
   min-height: 100vh;
   width: 100%;
 }
@@ -6687,3 +6687,21 @@ input[type="file"]::-webkit-file-upload-button:hover {
 .floating-hamburger * {
   transition: none;
 }
+.sidebar-toggle-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #FFD700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 0.2rem 0.7rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: auto; /* Pushes it to the right */
+}
+
