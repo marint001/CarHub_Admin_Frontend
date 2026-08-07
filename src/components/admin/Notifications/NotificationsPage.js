@@ -22,9 +22,7 @@ const NotificationsPage = () => {
   const [filter, setFilter] = useState('all'); // all, unread, read
 
   useEffect(() => {
-    // Simulate API call
-    setTimeout(() => {
-      setNotifications([
+    setNotifications([
         {
           id: 1,
           type: 'lead',
@@ -75,9 +73,8 @@ const NotificationsPage = () => {
           read: true,
           link: '/admin/cars'
         }
-      ]);
-      setLoading(false);
-    }, 500);
+    ]);
+    setLoading(false);
   }, []);
 
   const markAllAsRead = () => {

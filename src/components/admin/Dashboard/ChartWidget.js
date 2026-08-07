@@ -1,17 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 
 const ChartWidget = ({ data }) => {
-  const [animatedSales, setAnimatedSales] = useState(data.sales.map(() => 0));
-  const [animatedRevenue, setAnimatedRevenue] = useState(data.revenue.map(() => 0));
-
-  useEffect(() => {
-    // Animate bars on mount
-    const timeout = setTimeout(() => {
-      setAnimatedSales(data.sales);
-      setAnimatedRevenue(data.revenue);
-    }, 300);
-    return () => clearTimeout(timeout);
-  }, [data.sales, data.revenue]);
+  const animatedSales = data.sales;
+  const animatedRevenue = data.revenue;
 
   const maxSales = Math.max(...data.sales);
   const maxRevenue = Math.max(...data.revenue);

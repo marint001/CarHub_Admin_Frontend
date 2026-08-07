@@ -107,7 +107,7 @@ body {
 .sidebar-brand {
   display: flex;
   align-items: center;
-  padding: 20px 24px;
+  padding: 16px 24px;
   border-bottom: 1px solid #2a2a2a;
   gap: 12px;
 }
@@ -6405,42 +6405,39 @@ input[type="file"]::-webkit-file-upload-button:hover {
   }
 }
 /* ============================================
-   ZOOM EFFECTS - SIDEBAR OPEN/CLOSE
+   NON-BLOCKING SIDEBAR LAYOUT
    ============================================ */
 
 .layout-container {
   position: relative;
-  min-height: auto;
-  overflow: hidden;
+  min-height: 100vh;
+  overflow-x: hidden;
   background: #0a0a0a;
 }
 
-/* Main Content Wrapper - With Zoom Effect */
 .main-content-wrapper {
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  transform-origin: center;
+  margin-left: 0;
   min-height: 100vh;
   width: 100%;
+  transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* When sidebar is open - Zoom out and shift right */
-.main-content-wrapper.sidebar-open {
-  transform: scale(0.92) translateX(140px);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-}
+/* On desktop the sidebar takes its own space instead of covering the page. */
+@media (min-width: 769px) {
+  .main-content-wrapper {
+    margin-left: 72px;
+    width: calc(100% - 72px);
+  }
 
-.main-content-wrapper.sidebar-open .main-content-inner {
-  border-radius: 16px;
-  overflow: hidden;
-}
+  .main-content-wrapper.sidebar-open {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+  }
 
-/* Main Content Inner */
-.main-content-inner {
-  background: #0a0a0a;
-  min-height: 100vh;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  .main-content-wrapper .header {
+    padding-left: 20px;
+  }
 }
 
 /* ============================================
@@ -6466,18 +6463,52 @@ input[type="file"]::-webkit-file-upload-button:hover {
   transform: translateX(0);
 }
 
-/* Sidebar Overlay */
-.sidebar-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  z-index: 90;
-  animation: fadeIn 0.3s ease-out;
-  display: none;
-}
+/* Keep navigation icons available when the desktop sidebar is collapsed. */
+@media (min-width: 769px) {
+  .sidebar:not(.open) {
+    width: 72px;
+    transform: translateX(0);
+  }
 
-.sidebar-overlay.active {
-  display: block;
+  .sidebar:not(.open) .sidebar-brand {
+    min-height: 61px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .sidebar:not(.open) .brand-icon,
+  .sidebar:not(.open) .brand-text,
+  .sidebar:not(.open) .sidebar-toggle-btn,
+  .sidebar:not(.open) .nav-label,
+  .sidebar:not(.open) .secure-badge,
+  .sidebar:not(.open) .logout-btn span {
+    display: none;
+  }
+
+  .sidebar:not(.open) .sidebar-nav {
+    padding: 16px 10px;
+  }
+
+  .sidebar:not(.open) .nav-link,
+  .sidebar:not(.open) .logout-btn {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .sidebar:not(.open) .nav-icon {
+    width: auto;
+    margin-right: 0;
+    font-size: 20px;
+  }
+
+  .sidebar:not(.open) .sidebar-footer {
+    padding: 16px 10px;
+  }
+
+  .sidebar:not(.open) .logout-btn svg {
+    margin: 0;
+  }
 }
 
 /* ============================================
@@ -6488,7 +6519,7 @@ input[type="file"]::-webkit-file-upload-button:hover {
   position: fixed;
   top: 10px;
   left: 16px;
-  z-index: 50;
+  z-index: 110;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -6515,6 +6546,12 @@ input[type="file"]::-webkit-file-upload-button:hover {
   transform: scale(0.95);
 }
 
+.floating-hamburger:focus-visible,
+.sidebar-toggle-btn:focus-visible {
+  outline: 3px solid rgba(255, 215, 0, 0.45);
+  outline-offset: 3px;
+}
+
 /* Header padding adjustment for moved hamburger */
 .header {
   padding: 12px 20px 12px 76px;
@@ -6528,35 +6565,7 @@ input[type="file"]::-webkit-file-upload-button:hover {
   z-index: 40;
 }
 /* ============================================
-   ADDITIONAL ZOOM ANIMATIONS
-   ============================================ */
-
-/* Zoom in effect when sidebar closes */
-@keyframes zoomIn {
-  from {
-    transform: scale(0.92) translateX(140px);
-    opacity: 0.8;
-  }
-  to {
-    transform: scale(1) translateX(0);
-    opacity: 1;
-  }
-}
-
-/* Zoom out effect when sidebar opens */
-@keyframes zoomOut {
-  from {
-    transform: scale(1) translateX(0);
-    opacity: 1;
-  }
-  to {
-    transform: scale(0.92) translateX(140px);
-    opacity: 0.8;
-  }
-}
-
-/* ============================================
-   RESPONSIVE - ZOOM EFFECTS
+   RESPONSIVE SIDEBAR
    ============================================ */
 
 @media (max-width: 768px) {
@@ -6576,10 +6585,10 @@ input[type="file"]::-webkit-file-upload-button:hover {
     width: 280px;
   }
 
-  /* Smaller zoom on mobile */
   .main-content-wrapper.sidebar-open {
-    transform: scale(0.88) translateX(60px);
-    border-radius: 12px;
+    margin-left: 0;
+    width: 100%;
+    transform: none;
   }
 }
 
@@ -6602,19 +6611,6 @@ input[type="file"]::-webkit-file-upload-button:hover {
     width: 260px;
   }
 
-  /* Even smaller zoom on very small screens */
-  .main-content-wrapper.sidebar-open {
-    transform: scale(0.82) translateX(40px);
-    border-radius: 10px;
-  }
-}
-
-/* Desktop (1024px+) */
-@media (min-width: 1024px) {
-  .main-content-wrapper.sidebar-open {
-    transform: scale(0.90) translateX(160px);
-    border-radius: 20px;
-  }
 }
 
 /* ============================================
@@ -6703,5 +6699,16 @@ input[type="file"]::-webkit-file-upload-button:hover {
   align-items: center;
   gap: 0.3rem;
   margin-left: auto; /* Pushes it to the right */
+}
+
+/* Route content should be visible immediately after navigation. */
+.page-content .animate-fade-in,
+.page-content .animate-fade-up,
+.page-content .animate-slide-down,
+.page-content .animate-slide-up,
+.page-content .dashboard-page {
+  animation: none;
+  opacity: 1;
+  transform: none;
 }
 

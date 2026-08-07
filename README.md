@@ -2,6 +2,10 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Development Progress
+
+- [Admin sidebar progress and implementation notes](docs/SIDEBAR_PROGRESS.md)
+
 ## Available Scripts
 
 In the project directory, you can run:

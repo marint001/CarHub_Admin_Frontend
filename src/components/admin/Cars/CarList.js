@@ -14,9 +14,7 @@ const CarList = () => {
   const [deleteDialog, setDeleteDialog] = useState({ open: false, carId: null });
 
   useEffect(() => {
-    // Simulate API call with sample data
-    setTimeout(() => {
-      setCars([
+    setCars([
         {
           id: 1,
           make: 'Toyota',
@@ -87,9 +85,8 @@ const CarList = () => {
           createdAt: '2026-06-22',
           description: 'Sporty and efficient compact sedan.'
         }
-      ]);
-      setLoading(false);
-    }, 1000);
+    ]);
+    setLoading(false);
   }, []);
 
   const handleDelete = (id) => {

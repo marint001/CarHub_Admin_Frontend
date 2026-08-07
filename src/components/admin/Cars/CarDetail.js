@@ -22,10 +22,7 @@ const CarDetail = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Simulate API call
-    setTimeout(() => {
-      // Sample car data
-      const carData = {
+    const carData = {
         id: parseInt(id),
         make: 'Toyota',
         model: 'Camry',
@@ -47,10 +44,9 @@ const CarDetail = () => {
         engine: '2.5L 4-Cylinder',
         horsepower: 203,
         features: ['Leather Seats', 'Sunroof', 'Navigation', 'Premium Sound', 'Backup Camera']
-      };
-      setCar(carData);
-      setLoading(false);
-    }, 500);
+    };
+    setCar(carData);
+    setLoading(false);
   }, [id]);
 
   const getStatusColor = (status) => {

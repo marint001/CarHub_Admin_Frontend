@@ -53,9 +53,7 @@ const Reports = () => {
   const statusList = ['Available', 'Sold', 'Reserved', 'All'];
 
   useEffect(() => {
-    // Simulate API call
-    setTimeout(() => {
-      const data = {
+    const data = {
         summary: {
           totalSales: 32,
           totalRevenue: 1245000,
@@ -92,11 +90,10 @@ const Reports = () => {
           { status: 'Negotiation', count: 12 },
           { status: 'Sold', count: 21 }
         ]
-      };
-      setReportData(data);
-      setFilteredData(data);
-      setLoading(false);
-    }, 1000);
+    };
+    setReportData(data);
+    setFilteredData(data);
+    setLoading(false);
   }, [period]);
 
   // EXPORT FUNCTIONS - Fixed all exports

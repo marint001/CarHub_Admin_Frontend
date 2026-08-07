@@ -1,15 +1,19 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
 import { FaBars } from 'react-icons/fa';
 import Sidebar from './Sidebar';
 import Header from './Header';
 
 const Layout = () => {
-  const [sidebarOpen, setSidebarOpen] = useState(true); // Start open on desktop
-  const sidebarRef = useRef(null);
+  const [isDesktop, setIsDesktop] = useState(() => (
+    typeof window === 'undefined' || window.innerWidth > 768
+  ));
+  const [sidebarOpen, setSidebarOpen] = useState(() => (
+    typeof window === 'undefined' || window.innerWidth > 768
+  ));
 
   const toggleSidebar = () => {
-    setSidebarOpen(!sidebarOpen);
+    setSidebarOpen((isOpen) => !isOpen);
   };
 
   // Close sidebar on ESC key
@@ -24,27 +28,32 @@ const Layout = () => {
     return () => document.removeEventListener('keydown', handleEscKey);
   }, [sidebarOpen]);
 
+  useEffect(() => {
+    const desktopMedia = window.matchMedia('(min-width: 769px)');
+    const handleViewportChange = (event) => setIsDesktop(event.matches);
+
+    setIsDesktop(desktopMedia.matches);
+    desktopMedia.addEventListener('change', handleViewportChange);
+    return () => desktopMedia.removeEventListener('change', handleViewportChange);
+  }, []);
+
   return (
     <div className="layout-container">
       <Sidebar 
-        ref={sidebarRef}
         sidebarOpen={sidebarOpen} 
         setSidebarOpen={setSidebarOpen} 
+        isDesktop={isDesktop}
       />
-      
-      {/* Overlay for mobile */}
-      {sidebarOpen && (
-        <div 
-          className="sidebar-overlay"
-          onClick={() => setSidebarOpen(false)}
-        />
-      )}
 
-            {!sidebarOpen && (
+      {!sidebarOpen && (
         <button 
+          type="button"
           className="floating-hamburger"
           onClick={toggleSidebar}
           aria-label="Open sidebar"
+          aria-controls="admin-sidebar"
+          aria-expanded="false"
+          title="Open sidebar"
         >
           <FaBars />
         </button>

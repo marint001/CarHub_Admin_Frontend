@@ -23,9 +23,7 @@ const LeadList = () => {
   const [selectedLead, setSelectedLead] = useState(null);
 
   useEffect(() => {
-    // Simulate API call with sample data
-    setTimeout(() => {
-      setLeads([
+    setLeads([
         {
           id: 1,
           name: 'John Doe',
@@ -93,9 +91,8 @@ const LeadList = () => {
             { id: 1, text: 'Sale completed', date: '2026-06-22T14:00:00' }
           ]
         }
-      ]);
-      setLoading(false);
-    }, 1000);
+    ]);
+    setLoading(false);
   }, []);
 
   const getStatusCounts = () => {

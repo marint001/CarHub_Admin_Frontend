@@ -14,8 +14,9 @@ import {
 } from 'react-icons/fa';
 import { useAuth } from '../../../context/AuthContext';
 
-const Sidebar = forwardRef(({ sidebarOpen, setSidebarOpen }, ref) => {
+const Sidebar = forwardRef(({ sidebarOpen, setSidebarOpen, isDesktop }, ref) => {
   const { logout } = useAuth();
+  const sidebarInteractive = sidebarOpen || isDesktop;
 
   const menuItems = [
     { path: '/admin/dashboard', icon: <FaTachometerAlt />, label: 'Dashboard' },
@@ -29,7 +30,9 @@ const Sidebar = forwardRef(({ sidebarOpen, setSidebarOpen }, ref) => {
   return (
     <aside 
       ref={ref}
+      id="admin-sidebar"
       className={`sidebar ${sidebarOpen ? 'open' : ''}`}
+      aria-hidden={!sidebarInteractive}
     >
       {/* Sidebar Header with Hamburger Icon replacing Admin badge */}
       <div className="sidebar-header">
@@ -38,9 +41,14 @@ const Sidebar = forwardRef(({ sidebarOpen, setSidebarOpen }, ref) => {
           <span className="brand-text">CarHUB</span>
           {/* Hamburger button toggles sidebar */}
           <button 
+            type="button"
             className="sidebar-toggle-btn"
-            onClick={() => setSidebarOpen(!sidebarOpen)}
+            onClick={() => setSidebarOpen((isOpen) => !isOpen)}
             aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+            aria-controls="admin-sidebar"
+            aria-expanded={sidebarOpen}
+            title="Close sidebar"
+            tabIndex={sidebarOpen ? 0 : -1}
           >
             <FaBars />
           </button>
@@ -53,6 +61,9 @@ const Sidebar = forwardRef(({ sidebarOpen, setSidebarOpen }, ref) => {
             key={item.path}
             to={item.path}
             className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+            tabIndex={sidebarInteractive ? 0 : -1}
+            aria-label={item.label}
+            title={!sidebarOpen && isDesktop ? item.label : undefined}
           >
             <span className="nav-icon">{item.icon}</span>
             <span className="nav-label">{item.label}</span>
@@ -61,7 +72,13 @@ const Sidebar = forwardRef(({ sidebarOpen, setSidebarOpen }, ref) => {
       </nav>
 
       <div className="sidebar-footer">
-        <button onClick={logout} className="logout-btn">
+        <button
+          onClick={logout}
+          className="logout-btn"
+          tabIndex={sidebarInteractive ? 0 : -1}
+          aria-label="Logout"
+          title={!sidebarOpen && isDesktop ? 'Logout' : undefined}
+        >
           <FaSignOutAlt />
           <span>Logout</span>
         </button>

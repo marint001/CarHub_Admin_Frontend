@@ -27,9 +27,7 @@ const LeadDetails = () => {
   const [note, setNote] = useState('');
 
   useEffect(() => {
-    // Simulate API call
-    setTimeout(() => {
-      setLead({
+    setLead({
         id: parseInt(id),
         name: 'John Doe',
         email: 'john@example.com',
@@ -43,10 +41,9 @@ const LeadDetails = () => {
           { id: 2, text: 'Called customer, left voicemail', date: '2026-06-26T11:30:00' },
           { id: 3, text: 'Sent email with car details and available test drive slots', date: '2026-06-26T12:00:00' }
         ]
-      });
-      setStatus('New');
-      setLoading(false);
-    }, 1000);
+    });
+    setStatus('New');
+    setLoading(false);
   }, [id]);
 
   const handleStatusUpdate = () => {

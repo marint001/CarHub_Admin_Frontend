@@ -36,9 +36,7 @@ const CarForm = () => {
 
   useEffect(() => {
     if (isEditing) {
-      // Simulate fetching car data for edit
-      setTimeout(() => {
-        setFormData({
+      setFormData({
           make: 'Toyota',
           model: 'Camry',
           year: 2023,
@@ -53,9 +51,8 @@ const CarForm = () => {
         setImagePreview([
           'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=200&h=200&fit=crop',
           'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=200&h=200&fit=crop&crop=center'
-        ]);
-        setLoading(false);
-      }, 500);
+      ]);
+      setLoading(false);
     }
   }, [id]);
 
